@@ -1,0 +1,124 @@
+window.clipboard-popup {
+  background: transparent;
+  box-shadow: none;
+}
+
+.popup-shell {
+  background: @window_bg_color;
+  border: 1px solid alpha(currentColor, 0.12);
+  border-radius: 16px;
+}
+
+.popup-header {
+  padding: 10px 10px 4px 14px;
+}
+
+.popup-header searchentry {
+  min-height: 34px;
+  border-radius: 10px;
+}
+
+.pause-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: @accent_fg_color;
+  background: @accent_bg_color;
+}
+
+.history-list {
+  background: transparent;
+  padding: 2px 6px 6px 6px;
+}
+
+.history-list row {
+  margin: 3px 4px;
+  padding: 0;
+  border-radius: 11px;
+  background: alpha(currentColor, 0.045);
+}
+
+.history-list row:hover {
+  background: alpha(currentColor, 0.08);
+}
+
+.history-list row:selected {
+  background: alpha(@accent_bg_color, 0.22);
+  box-shadow: inset 3px 0 @accent_bg_color;
+  color: @window_fg_color;
+}
+
+.item-card {
+  padding: 9px 8px 9px 12px;
+}
+
+.preview {
+  font-size: 14px;
+}
+
+.meta {
+  font-size: 11px;
+}
+
+.thumb {
+  border-radius: 8px;
+  background: alpha(currentColor, 0.06);
+}
+
+.pin-button,
+.delete-button {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 2px;
+  opacity: 0.75;
+}
+
+.copy-button {
+  min-height: 26px;
+  padding: 2px 8px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.copy-button:hover {
+  opacity: 1;
+}
+
+.copy-button.copied {
+  opacity: 1;
+  color: @accent_fg_color;
+  background: @accent_bg_color;
+}
+
+.pin-button:checked {
+  opacity: 1;
+  color: @accent_bg_color;
+}
+
+.delete-button {
+  opacity: 0.4;
+}
+
+.history-list row:hover .delete-button,
+.history-list row:selected .delete-button {
+  opacity: 0.8;
+}
+
+.popup-footer {
+  padding: 7px 14px 10px 14px;
+  border-top: 1px solid alpha(currentColor, 0.08);
+}
+
+.empty-state {
+  padding: 24px;
+}
+
+.empty-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+window.clipboard-popup .dim-label {
+  opacity: 0.6;
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Clipboard History
+GenericName=Clipboard Manager
+Comment=Browse and reuse recent clipboard entries
+Exec="@LAUNCHER@" --toggle
+Icon=edit-paste-symbolic
+Terminal=false
+Categories=Utility;
+Keywords=clipboard;history;paste;copy;
+StartupNotify=false

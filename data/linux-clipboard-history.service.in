@@ -1,0 +1,38 @@
+[Unit]
+Description=Clipboard History daemon
+Documentation=file://@INSTALL_DIR@/README.md
+PartOf=graphical-session.target
+After=graphical-session.target
+# Bound restarts so a hard failure cannot spin in a tight loop.
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=@LAUNCHER@ --daemon
+Environment=CLIPBOARD_HISTORY_APP_DIR=@INSTALL_DIR@
+Environment=PYTHONUNBUFFERED=1
+SyslogIdentifier=clipboard-history
+
+# A clean exit (e.g. a transient missing display) should still recover.
+Restart=always
+RestartSec=2
+
+# Sandboxing. This daemon reads the whole clipboard into a local database, so
+# it is worth confining. Directives here are chosen to leave GUI socket access
+# (under %t, the user runtime dir) and child process spawning intact.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/linux-clipboard-history %t/linux-clipboard-history
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=false
+
+[Install]
+WantedBy=graphical-session.target
